@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transporte de Amostras Biológicas: Urina - UFCD 6585</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    
+    :root {
+        --azul-petroleo: #1F4E5F;
+        --dourado: #C8A96A;
+        --verde-suave: #6B8F71;
+        --fundo: #F8F7F3;
+        --cinza-texto: #2D2D2D;
+        --cinza-claro: #E8E6E1;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background-color: var(--fundo);
+        color: var(--cinza-texto);
+        overflow: hidden;
+    }
+
+    .presentation-container {
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        position: relative;
+    }
+
+    .sidebar {
+        width: 280px;
+        background: linear-gradient(180deg, var(--azul-petroleo) 0%, #163a47 100%);
+        color: white;
+        padding: 2rem 1.5rem;
+        overflow-y: auto;
+        box-shadow: 4px 0 20px rgba(0,0,0,0.1);
+        z-index: 10;
+    }
+
+    .sidebar h2 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 2px solid var(--dourado);
+    }
+
+    .sidebar-nav {
+        list-style: none;
+    }
+
+    .sidebar-nav li {
+        margin-bottom: 0.5rem;
+    }
+
+    .sidebar-nav a {
+        display: block;
+        padding: 0.65rem 1rem;
+        color: rgba(255,255,255,0.85);
+        text-decoration: none;
+        border-radius: 6px;
+        font-size: 0.875rem;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .sidebar-nav a:hover, .sidebar-nav a.active {
+        background-color: rgba(200,169,106,0.2);
+        color: var(--dourado);
+        transform: translateX(4px);
+    }
+
+    .slides-container {
+        flex: 1;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        padding: 3rem 4rem 5rem 4rem;
+        overflow-y: auto;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.4s ease, visibility 0.4s ease;
+        background-color: var(--fundo);
+    }
+
+    .slide.active {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .slide-header {
+        margin-bottom: 2.5rem;
+        padding-bottom: 1rem;
+        border-bottom: 3px solid var(--dourado);
+    }
+
+    .slide-header h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--azul-petroleo);
+        line-height: 1.2;
+    }
+
+    .slide-header .subtitle {
+        font-size: 1.1rem;
+        color: var(--verde-suave);
+        margin-top: 0.5rem;
+        font-weight: 500;
+    }
+
+    .content-box {
+        background: white;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(31,78,95,0.08);
+        margin-bottom: 1.5rem;
+        padding-right: 70px;
+    }
+
+    .content-box h2 {
+        font-size: 1.5rem;
+        color: var(--azul-petroleo);
+        margin-bottom: 1rem;
+        font-weight: 600;
+    }
+
+    .content-box h3 {
+        font-size: 1.2rem;
+        color: var(--verde-suave);
+        margin-top: 1.5rem;
+        margin-bottom: 0.75rem;
+        font-weight: 600;
+    }
+
+    .content-box p {
+        line-height: 1.8;
+        margin-bottom: 1rem;
+        font-size: 1rem;
+    }
+
+    .content-box ul, .content-box ol {
+        margin-left: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .content-box li {
+        margin-bottom: 0.75rem;
+        line-height: 1.7;
+    }
+
+    .highlight-box {
+        background: linear-gradient(135deg, rgba(107,143,113,0.1) 0%, rgba(200,169,106,0.1) 100%);
+        border-left: 4px solid var(--dourado);
+        padding: 1.5rem;
+        border-radius: 8px;
+        margin: 1.5rem 0;
+        padding-right: 70px;
+    }
+
+    .warning-box {
+        background: rgba(220,53,69,0.08);
+        border-left: 4px solid #dc3545;
+        padding: 1.5rem;
+        border-radius: 8px;
+        margin: 1.5rem 0;
+        padding-right: 70px;
+    }
+
+    .success-box {
+        background: rgba(107,143,113,0.1);
+        border-left: 4px solid var(--verde-suave);
+        padding: 1.5rem;
+        border-radius: 8px;
+        margin: 1.5rem 0;
+        padding-right: 70px;
+    }
+
+    .info-badge {
+        display: inline-block;
+        background-color: var(--azul-petroleo);
+        color: white;
+        padding: 0.35rem 0.85rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        margin-right: 0.5rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+    }
+
+    .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin-top: 1.5rem;
+    }
+
+    .icon {
+        width: 24px;
+        height: 24px;
+        display: inline-block;
+        margin-right: 0.5rem;
+        vertical-align: middle;
+    }
+
+    .nav-controls {
+        position: fixed;
+        bottom: 1.5rem;
+        display: flex;
+        gap: 1rem;
+        z-index: 20;
+    }
+
+    .nav-controls.left {
+        left: 300px;
+    }
+
+    .nav-controls.right {
+        right: 2rem;
+    }
+
+    .btn {
+        padding: 0.65rem 1.5rem;
+        background: var(--azul-petroleo);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 0.9rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 10px rgba(31,78,95,0.2);
+    }
+
+    .btn:hover {
+        background: #163a47;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(31,78,95,0.3);
+    }
+
+    .btn:disabled {
+        background: #ccc;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .btn.prev, .btn.next {
+        width: 110px;
+        padding: 0.65rem 0.5rem;
+        font-size: 0.85rem;
+    }
+
+    .btn.index {
+        width: 130px;
+    }
+
+    .slide-counter {
+        position: fixed;
+        top: 2rem;
+        right: 2rem;
+        background: white;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        color: var(--azul-petroleo);
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        z-index: 20;
+    }
+
+    .index-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        margin-top: 1.5rem;
+    }
+
+    .index-card {
+        background: white;
+        padding: 1.25rem;
+        border-radius: 10px;
+        box-shadow: 0 3px 15px rgba(31,78,95,0.08);
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border-left: 4px solid var(--cinza-claro);
+    }
+
+    .index-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 25px rgba(31,78,95,0.15);
+        border-left-color: var(--dourado);
+    }
+
+    .index-card.destaque {
+        border-left-color: var(--verde-suave);
+        background: linear-gradient(135deg, rgba(107,143,113,0.05) 0%, rgba(200,169,106,0.05) 100%);
+    }
+
+    .index-card h3 {
+        font-size: 1rem;
+        color: var(--azul-petroleo);
+        margin-bottom: 0.25rem;
+        font-weight: 600;
+    }
+
+    .index-card p {
+        font-size: 0.85rem;
+        color: #666;
+        margin: 0;
+    }
+
+    .table-container {
+        overflow-x: auto;
+        margin: 1.5rem 0;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    th {
+        background: var(--azul-petroleo);
+        color: white;
+        padding: 1rem;
+        text-align: left;
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    td {
+        padding: 0.85rem 1rem;
+        border-bottom: 1px solid var(--cinza-claro);
+    }
+
+    tr:last-child td {
+        border-bottom: none;
+    }
+
+    tr:hover {
+        background: rgba(31,78,95,0.03);
+    }
+
+    @media (max-width: 1024px) {
+        .sidebar {
+            width: 240px;
+        }
+        .slide {
+            padding: 2rem 2rem 5rem 2rem;
+        }
+        .nav-controls.left {
+            left: 260px;
+        }
+        .grid-2, .grid-3, .index-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .sidebar {
+            display: none;
+        }
+        .slide {
+            padding: 1.5rem 1.5rem 5rem 1.5rem;
+        }
+        .slide-header h1 {
+            font-size: 1.75rem;
+        }
+        .nav-controls.left {
+            left: 1rem;
+        }
+        .btn.prev, .btn.next {
+            width: 90px;
+            font-size: 0.8rem;
+        }
+    }
+</style>
+</head>
+<body>
+<div class="presentation-container">
+    <aside class="sidebar">
+        <h2>UFCD 6585</h2>
+        <ul class="sidebar-nav" id="sidebarNav"></ul>
+    </aside>
+
+    <main class="slides-container">
+        <div class="slide-counter">
+            <span id="currentSlide">1</span> / <span id="totalSlides">34</span>
+        </div>
+
+        <!-- Slide 1: Capa -->
+        <section class="slide active" data-title="Capa">
+            <div class="slide-header">
+                <h1>Transporte de Amostras Biológicas: Urina</h1>
+                <p class="subtitle">UFCD 6585 - Transporte de Amostras Biológicas</p>
+            </div>
+            <div class="content-box">
+                <h2>Competências do Técnico Auxiliar de Saúde (TAS)</h2>
+                <p>Esta apresentação aborda os procedimentos corretos para o acondicionamento, identificação e transporte de amostras de urina, garantindo a qualidade do exame laboratorial e a segurança de todos os intervenientes.</p>
+                <div class="highlight-box">
+                    <p><strong>Objetivo:</strong> Capacitar o TAS para executar, sob supervisão, o transporte interno e apoio à logística externa de amostras de urina, respeitando as normas de segurança e qualidade em vigor nos Centros Hospitalares (CH) e Agrupamentos de Centros de Saúde (ACES).</p>
+                </div>
+                <div style="margin-top: 2rem;">
+                    <span class="info-badge">Identificação</span>
+                    <span class="info-badge">Acondicionamento</span>
+                    <span class="info-badge">Registo</span>
+                    <span class="info-badge">Transporte Interno</span>
+                    <span class="info-badge">Comunicação</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 2: Índice -->
+        <section class="slide" data-title="Índice">
+            <div class="slide-header">
+                <h1>Índice</h1>
+                <p class="subtitle">Estrutura da Apresentação</p>
+            </div>
+            <div class="index-grid" id="indexGrid"></div>
+        </section>
+
+        <!-- Slide 3: Porquê focar na urina? -->
+        <section class="slide" data-title="Porquê focar na urina?">
+            <div class="slide-header">
+                <h1>Porquê focar na urina?</h1>
+                <p class="subtitle">Importância da amostra mais frequente</p>
+            </div>
+            <div class="content-box">
+                <h2>Relevância no Contexto Clínico</h2>
+                <p>A urina é a amostra biológica mais frequentemente colhida em contexto ambulatório e de internamento. A sua análise é fundamental para o diagnóstico e monitorização de múltiplas patologias.</p>
+                <div class="grid-2">
+                    <div class="highlight-box">
+                        <h3>Elevado Volume</h3>
+                        <p>Representa cerca de 60-70% das amostras processadas diariamente nos laboratórios de análises clínicas dos CH e ACES.</p>
+                    </div>
+                    <div class="highlight-box">
+                        <h3>Impacto Diagnóstico</h3>
+                        <p>Erros na fase pré-analítica, incluindo transporte inadequado, são responsáveis por 60-70% dos resultados laboratoriais incorretos.</p>
+                    </div>
+                </div>
+                <div class="success-box">
+                    <p><strong>Papel do TAS:</strong> Devo garantir que a amostra mantém a sua integridade desde a colheita até à entrega no laboratório, assegurando que o resultado reflete o estado real do utente.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 4: Papel do TAS -->
+        <section class="slide" data-title="Papel do TAS">
+            <div class="slide-header">
+                <h1>Papel do Técnico Auxiliar de Saúde</h1>
+                <p class="subtitle">Responsabilidades e Limites de Atuação</p>
+            </div>
+            <div class="content-box">
+                <h2>Atribuições do TAS</h2>
+                <p>O TAS atua sob orientação de um profissional de saúde, nomeadamente enfermeiro ou técnico de análises clínicas. As minhas responsabilidades incluem:</p>
+                <ul>
+                    <li><strong>Identificação:</strong> Confirmar a identificação correta do frasco com o utente, verificando nome, número de processo e data/hora de colheita.</li>
+                    <li><strong>Acondicionamento:</strong> Colocar a amostra no contentor de transporte adequado, com acumuladores térmicos se necessário.</li>
+                    <li><strong>Registo:</strong> Efetuar o registo no sistema de rastreabilidade, documentando hora de receção e de entrega.</li>
+                    <li><strong>Transporte Interno:</strong> Transportar a amostra entre serviços ou para o laboratório, cumprindo os tempos definidos.</li>
+                    <li><strong>Comunicação com o Utente:</strong> Fornecer instruções claras sobre a colheita, reforçando a importância da higiene e da técnica correta.</li>
+                </ul>
+                <div class="warning-box">
+                    <p><strong>Não compete ao TAS:</strong> A colheita asséptica é realizada pelo enfermeiro ou pelo próprio utente com instrução. A validação técnica da amostra compete ao técnico de laboratório. Devo comunicar de imediato qualquer não conformidade ao enfermeiro responsável.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Tipos de Colheita de Urina -->
+        <section class="slide" data-title="Tipos de Colheita">
+            <div class="slide-header">
+                <h1>Tipos de Colheita de Urina</h1>
+                <p class="subtitle">Principais métodos utilizados</p>
+            </div>
+            <div class="content-box">
+                <h2>4 Tipos Fundamentais</h2>
+                <div class="grid-2">
+                    <div class="highlight-box">
+                        <h3>1. Urina Ocasional</h3>
+                        <p>Colhida a qualquer hora do dia, sem preparação prévia. Utilizada para despistes rápidos ou análises qualitativas.</p>
+                    </div>
+                    <div class="highlight-box">
+                        <h3>2. Jato Médio</h3>
+                        <p>Técnica de colheita limpa para exame bacteriológico (urocultura). Requer higiene prévia dos genitais, desprezando o primeiro jato e colhendo a porção média.</p>
+                    </div>
+                    <div class="highlight-box">
+                        <h3>3. 1ª Urina da Manhã</h3>
+                        <p>Colhida imediatamente após acordar, após higiene. É a mais concentrada, ideal para exame sumário de urina tipo II e pesquisa de elementos anormais.</p>
+                    </div>
+                    <div class="highlight-box">
+                        <h3>4. Urina de 24 Horas</h3>
+                        <p>Recolha de toda a urina eliminada num período de 24h, em garrafão próprio. Utilizada para doseamentos quantitativos, como clearances ou proteinúria.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: Jato Médio - Detalhe -->
+        <section class="slide" data-title="Jato Médio">
+            <div class="slide-header">
+                <h1>Jato Médio: Procedimento</h1>
+                <p class="subtitle">Técnica limpa para urocultura</p>
+            </div>
+            <div class="content-box">
+                <h2>Jato Médio - Explicação Técnica</h2>
+                <p>A colheita por jato médio é o método de eleição para exame microbiológico, pois minimiza a contaminação por flora uretral e perineal.</p>
+                <h3>Procedimento realizado pelo utente ou enfermeiro:</h3>
+                <ol>
+                    <li><strong>Higiene:</strong> Lavagem cuidadosa dos genitais com água e sabão neutro, sem antisséticos. Secar com compressa esterilizada.</li>
+                    <li><strong>Afaste os lábios/vulva ou retraia o prepúcio:</strong> Para evitar contaminação da uretra.</li>
+                    <li><strong>Desprezar o 1º jato:</strong> Iniciar a micção e deixar sair os primeiros 20-30 ml para o sanitário. Este arrasta os microrganismos da porção distal da uretra.</li>
+                    <li><strong>Colher a porção média:</strong> Sem interromper o fluxo, colher diretamente para o frasco esterilizado, enchendo cerca de 1/3 a 1/2 da sua capacidade.</li>
+                    <li><strong>Fechar imediatamente:</strong> O frasco deve ser fechado de imediato sem tocar no interior da tampa.</li>
+                </ol>
+                <div class="success-box">
+                    <p><strong>Ação do TAS:</strong> Devo entregar o kit de colheita ao utente, reforçar verbalmente as instruções e verificar, após entrega, se o frasco está bem fechado e identificado antes do acondicionamento.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 7: 1ª Urina da Manhã - Detalhe -->
+        <section class="slide" data-title="1ª Urina da Manhã">
+            <div class="slide-header">
+                <h1>1ª Urina da Manhã: Procedimento</h1>
+                <p class="subtitle">Amostra concentrada para exame sumário</p>
+            </div>
+            <div class="content-box">
+                <h2>1ª Urina da Manhã - Explicação Técnica</h2>
+                <p>Esta amostra reflete melhor a função renal noturna, estando mais concentrada e acidificada. É a indicada para a maioria dos exames de rotina (Tipo II).</p>
+                <h3>Procedimento:</h3>
+                <ol>
+                    <li><strong>Período de retenção:</strong> O utente deve evitar urinar durante pelo menos 4 horas antes da colheita, idealmente durante o sono noturno.</li>
+                    <li><strong>Higiene:</strong> Ao acordar, realizar higiene dos genitais conforme instruções para jato médio.</li>
+                    <li><strong>Colheita:</strong> Colher a primeira micção da manhã para o frasco fornecido. Não é necessário desprezar o 1º jato a menos que seja pedida urocultura em simultâneo.</li>
+                    <li><strong>Entrega:</strong> A amostra deve ser entregue no local de colheitas no máximo até 2 horas após a micção, ou refrigerada a 2-8°C se houver atraso.</li>
+                </ol>
+                <div class="highlight-box">
+                    <h3>Vantagens Clínicas</h3>
+                    <p>Maior concentração de elementos figurados (cilindros, células), proteínas e glicose. Menor probabilidade de falsos negativos por diluição.</p>
+                </div>
+                <div class="success-box">
+                    <p><strong>Ação do TAS:</strong> Devo registar a hora de colheita fornecida pelo utente e garantir o acondicionamento imediato em contentor de transporte com acumuladores térmicos se o transporte exceder 1 hora.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 8: Material Necessário -->
+        <section class="slide" data-title="Material Necessário">
+            <div class="slide-header">
+                <h1>Material Necessário</h1>
+                <p class="subtitle">Equipamento para colheita e transporte</p>
+            </div>
+            <div class="content-box">
+                <h2>Material de Colheita</h2>
+                <ul>
+                    <li><strong>Frasco esterilizado:</strong> Boca larga, tampa roscada, capacidade 50-100 ml, para urocultura e exame sumário.</li>
+                    <li><strong>Garrafão de 24h:</strong> Recipiente de 2-3L, opaco ou com proteção da luz, com ou sem conservante conforme análise.</li>
+                    <li><strong>Tubos com conservante:</strong> Para transporte prolongado ou quando requerido (ex: ácido bórico para urocultura).</li>
+                    <li><strong>Compressas e água/tampões:</strong> Para higiene prévia do utente.</li>
+                </ul>
+                <h3>Material de Transporte</h3>
+                <ul>
+                    <li><strong>Saco isotérmico para transporte de amostras:</strong> Contentor com isolamento térmico, utilizado no transporte interno entre serviços e para o laboratório.</li>
+                    <li><strong>Contentor de transporte com acumuladores térmicos:</strong> Utilizado para manter a cadeia de frio (2-8°C) no transporte externo ou quando o tempo até processamento >2h.</li>
+                    <li><strong>Sacos de plástico com fecho hermético:</strong> Para acondicionamento individual de cada frasco, contendo material absorvente.</li>
+                    <li><strong>Etiquetas de identificação:</strong> Com código de barras, nome do utente, número de processo e serviço requisitante.</li>
+                    <li><strong>Equipamento de Proteção Individual (EPI):</strong> Luvas descartáveis, bata e, se risco de salpico, óculos e máscara.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Slide 9: Identificação da Amostra -->
+        <section class="slide" data-title="Identificação">
+            <div class="slide-header">
+                <h1>Identificação da Amostra</h1>
+                <p class="subtitle">Elemento crítico para a segurança do utente</p>
+            </div>
+            <div class="content-box">
+                <h2>Requisitos Mínimos de Identificação</h2>
+                <p>A identificação incorreta é uma das principais causas de erro laboratorial. Devo verificar sempre a concordância entre a requisição, a pulseira do utente e a etiqueta do frasco.</p>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Elemento</th>
+                                <th>Onde colocar</th>
+                                <th>Observações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Nome completo do utente</td>
+                                <td>Frasco e requisição</td>
+                                <td>Sem abreviaturas. Confirmar verbalmente com o utente.</td>
+                            </tr>
+                            <tr>
+                                <td>Nº de processo/ SNS</td>
+                                <td>Frasco e requisição</td>
+                                <td>Identificador único. Prioritário sobre o nome.</td>
+                            </tr>
+                            <tr>
+                                <td>Data e hora de colheita</td>
+                                <td>Frasco e requisição</td>
+                                <td>Essencial para avaliar a estabilidade da amostra.</td>
+                            </tr>
+                            <tr>
+                                <td>Tipo de amostra</td>
+                                <td>Requisição</td>
+                                <td>Ex: Urina jato médio, Urina 24h.</td>
+                            </tr>
+                            <tr>
+                                <td>Identificação do colhedor</td>
+                                <td>Requisição</td>
+                                <td>Rúbrica ou nº mecanográfico do enfermeiro/TAS.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="warning-box">
+                    <p><strong>Ação do TAS:</strong> Se detetar qualquer discrepância ou falta de identificação, não devo transportar a amostra. Devo comunicar de imediato ao enfermeiro responsável para correção ou nova colheita.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 10: Critérios de Rejeição -->
+        <section class="slide" data-title="Critérios de Rejeição">
+            <div class="slide-header">
+                <h1>Critérios de Rejeição de Amostras</h1>
+                <p class="subtitle">Quando não devo aceitar para transporte</p>
+            </div>
+            <div class="content-box">
+                <h2>Motivos de Rejeição Pré-Analítica</h2>
+                <p>O laboratório rejeitará amostras que não cumpram os requisitos de qualidade. Devo fazer esta triagem inicial para evitar atrasos no diagnóstico.</p>
+                <div class="grid-2">
+                    <div class="warning-box">
+                        <h3>Amostra Não Identificada</h3>
+                        <p>Ausência de etiqueta ou etiqueta ilegível/incompleta. Risco de troca de utente.</p>
+                    </div>
+                    <div class="warning-box">
+                        <h3>Frasco Inadequado</h3>
+                        <p>Frasco não esterilizado para urocultura, ou sem conservante quando exigido. Frasco a verter.</p>
+                    </div>
+                    <div class="warning-box">
+                        <h3>Volume Insuficiente</h3>
+                        <p>Abaixo do mínimo requerido pelo exame. Ex: <10 ml para urocultura.</p>
+                    </div>
+                    <div class="warning-box">
+                        <h3>Tempo Excedido</h3>
+                        <p>Amostra de urina >2h à temperatura ambiente sem conservante ou refrigeração.</p>
+                    </div>
+                    <div class="warning-box">
+                        <h3>Contaminação Visível</h3>
+                        <p>Presença de fezes, papel higiénico ou outros corpos estranhos.</p>
+                    </div>
+                    <div class="warning-box">
+                        <h3>Contaminação Externa</h3>
+                        <p>Frasco com urina na parte exterior. Risco biológico para o transportador.</p>
+                    </div>
+                </div>
+                <div class="success-box">
+                    <p><strong>Procedimento TAS:</strong> Perante uma não conformidade, devo segregar a amostra, registar o motivo e informar o enfermeiro ou técnico responsável. Nunca devo descartar a amostra sem autorização.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 11: Acondicionamento -->
+        <section class="slide" data-title="Acondicionamento">
+            <div class="slide-header">
+                <h1>Acondicionamento da Amostra</h1>
+                <p class="subtitle">Preparação para transporte seguro</p>
+            </div>
+            <div class="content-box">
+                <h2>Procedimento de Acondicionamento</h2>
+                <ol>
+                    <li><strong>Verificar fecho:</strong> Confirmo que a tampa do frasco está bem roscada e não há derrame.</li>
+                    <li><strong>Limpeza externa:</strong> Se houver contaminação externa, limpo o frasco com desinfetante, usando EPI.</li>
+                    <li><strong>Saco individual:</strong> Coloco cada frasco num saco de plástico hermético individual, juntamente com material absorvente em quantidade suficiente para conter todo o volume em caso de rutura.</li>
+                    <li><strong>Requisição separada:</strong> A requisição é colocada no bolso exterior do saco, nunca em contacto direto com o frasco, para evitar contaminação.</li>
+                    <li><strong>Contentor secundário:</strong> Coloco os sacos individuais dentro do saco isotérmico para transporte de amostras ou contentor de transporte com acumuladores térmicos.</li>
+                </ol>
+                <div class="highlight-box">
+                    <h3>Controlo de Temperatura</h3>
+                    <p><strong>Urocultura e Urina Tipo II:</strong> Transportar e manter a 2-8°C se o tempo até ao processamento for >2 horas. Utilizo acumuladores térmicos pré-refrigerados. <br><strong>Urina 24h:</strong> Manter refrigerada durante toda a colheita e transporte, exceto se usar conservante químico específico.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 12: Tempos de Transporte -->
+        <section class="slide" data-title="Tempos de Transporte">
+            <div class="slide-header">
+                <h1>Tempos e Temperatura de Transporte</h1>
+                <p class="subtitle">Estabilidade da amostra de urina</p>
+            </div>
+            <div class="content-box">
+                <h2>Requisitos de Estabilidade</h2>
+                <p>A proliferação bacteriana altera significativamente a composição da urina. O tempo é um fator crítico.</p>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tipo de Exame</th>
+                                <th>Temperatura Ambiente (20-25°C)</th>
+                                <th>Refrigerada (2-8°C)</th>
+                                <th>Com Conservante</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Urocultura</strong></td>
+                                <td>Até 2 horas</td>
+                                <td>Até 24 horas</td>
+                                <td>Até 48 horas (Ácido Bórico)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Urina Tipo II</strong></td>
+                                <td>Até 2 horas</td>
+                                <td>Até 24 horas</td>
+                                <td>Não aplicável</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Urina 24h</strong></td>
+                                <td>Não recomendado</td>
+                                <td>Durante toda a colheita</td>
+                                <td>Conforme conservante</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="warning-box">
+                    <p><strong>Atenção:</strong> Acima de 2h à temperatura ambiente, ocorre proliferação bacteriana, lise celular e degradação de cilindros, levando a resultados falsos. Devo priorizar sempre o transporte de uroculturas.</p>
+                </div>
+                <div class="success-box">
+                    <p><strong>Ação do TAS:</strong> Devo registar a hora de colheita e a hora de entrega no laboratório. Se prever atraso, devo garantir a refrigeração imediata da amostra no serviço antes do transporte.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 13: Circuitos de Transporte -->
+        <section class="slide" data-title="Circuitos">
+            <div class="slide-header">
+                <h1>Circuitos de Transporte</h1>
+                <p class="subtitle">Interno vs. Externo</p>
+            </div>
+            <div class="content-box">
+                <h2>Transporte Interno</h2>
+                <p>Realizado dentro da mesma instituição (ex: serviço de internamento para laboratório central).</p>
+                <ul>
+                    <li><strong>Responsável:</strong> TAS ou assistente operacional dedicado ao transporte de amostras.</li>
+                    <li><strong>Contentor:</strong> Saco isotérmico para transporte de amostras, de uso exclusivo, limpo e desinfetado diariamente.</li>
+                    <li><strong>Rota:</strong> Circuitos definidos e horários pré-estabelecidos (rondas de transporte) para otimizar tempos.</li>
+                    <li><strong>Registo:</strong> Entrega em mão no laboratório com assinatura de receção.</li>
+                </ul>
+                <h3>Transporte Externo</h3>
+                <p>Realizado entre instituições (ex: ACES para laboratório do CH) ou para laboratórios contratados.</p>
+                <ul>
+                    <li><strong>Responsável:</strong> Empresa transportadora certificada ou estafeta do CH.</li>
+                    <li><strong>Contentor:</strong> Contentor de transporte com acumuladores térmicos rígido, homologado, com monitorização de temperatura.</li>
+                    <li><strong>Regulamentação:</strong> Sujeito ao Acordo ADR para mercadorias perigosas (ver slide 19).</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Slide 14: Rastreabilidade -->
+        <section class="slide" data-title="Rastreabilidade">
+            <div class="slide-header">
+                <h1>Rastreabilidade da Amostra</h1>
+                <p class="subtitle">Documentação e cadeia de custódia</p>
+            </div>
+            <div class="content-box">
+                <h2>Sistema de Registo</h2>
+                <p>A rastreabilidade permite saber onde está a amostra em qualquer momento, quem a manuseou e em que condições de temperatura.</p>
+                <h3>Elementos a registar:</h3>
+                <ol>
+                    <li><strong>Saída do serviço:</strong> Devo registar data, hora e a minha identificação (rúbrica/nº mecanográfico) na folha de registo ou no sistema informático.</li>
+                    <li><strong>Temperatura:</strong> Se aplicável, registo a temperatura do contentor de transporte no início do circuito.</li>
+                    <li><strong>Incidentes:</strong> Qualquer atraso, derrame ou desvio ao procedimento deve ser documentado.</li>
+                    <li><strong>Entrega no laboratório:</strong> O técnico de laboratório confirma a receção, verifica a integridade e assina o registo.</li>
+                </ol>
+                <div class="highlight-box">
+                    <p><strong>Importância Legal:</strong> A cadeia de custódia é fundamental em contextos médico-legais. O registo completo protege o utente, o profissional e a instituição.</p>
+                </div>
+                <div class="success-box">
+                    <p><strong>Competência TAS:</strong> Devo garantir que o processo de registo é cumprido rigorosamente. Um registo incompleto pode invalidar o resultado do exame.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 15: Biossegurança -->
+        <section class="slide" data-title="Biossegurança">
+            <div class="slide-header">
+                <h1>Biossegurança no Transporte</h1>
+                <p class="subtitle">Proteção do profissional e do ambiente</p>
+            </div>
+            <div class="content-box">
+                <h2>Equipamento de Proteção Individual (EPI)</h2>
+                <p>As amostras de urina são consideradas potencialmente infeciosas. As Precauções Básicas de Controlo de Infeção (PBCI) aplicam-se sempre.</p>
+                <div class="grid-3">
+                    <div class="highlight-box">
+                        <h3>Luvas</h3>
+                        <p>Uso obrigatório no manuseamento de qualquer amostra. Trocar entre utentes e após contaminação.</p>
+                    </div>
+                    <div class="highlight-box">
+                        <h3>Bata/Farda</h3>
+                        <p>Protege a farda e a pele de salpicos. Desinfetar ou trocar se contaminada.</p>
+                    </div>
+                    <div class="highlight-box">
+                        <h3>Máscara e Óculos</h3>
+                        <p>Utilizar se houver risco de aerossóis ou salpicos (ex: transferência de urina de 24h).</p>
+                    </div>
+                </div>
+                <h3>Higiene das Mãos</h3>
+                <p>A higienização das mãos com água e sabão ou SABA é obrigatória antes e após o contacto com amostras e após remover as luvas.</p>
+                <div class="warning-box">
+                    <p><strong>Proibido:</strong> Comer, beber, fumar, aplicar cosméticos ou manusear lentes de contacto nas áreas de transporte e manuseamento de amostras.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 16: Gestão de Derrames -->
+        <section class="slide" data-title="Derrames">
+            <div class="slide-header">
+                <h1>Gestão de Derrames</h1>
+                <p class="subtitle">Procedimento em caso de acidente</p>
+            </div>
+            <div class="content-box">
+                <h2>Atuação em Caso de Derrame de Urina</h2>
+                <p>Um derrame representa um risco biológico e químico. Devo atuar de forma rápida e segura.</p>
+                <ol>
+                    <li><strong>Sinalizar a área:</strong> Impedir o acesso de outros profissionais e utentes.</li>
+                    <li><strong>Colocar EPI:</strong> Luvas resistentes, bata impermeável, óculos e máscara.</li>
+                    <li><strong>Conter o derrame:</strong> Cobrir o líquido com material absorvente (ex: panos descartáveis, grânulos absorventes do kit de derrames).</li>
+                    <li><strong>Desinfetar:</strong> Após remoção do grosso do material, aplicar desinfetante de largo espectro (ex: solução de hipoclorito de sódio a 1%) e deixar atuar 10 minutos.</li>
+                    <li><strong>Limpar:</strong> Recolher todo o material para saco de resíduos hospitalares Grupo III (risco biológico).</li>
+                    <li><strong>Higienizar as mãos:</strong> Após remover o EPI.</li>
+                    <li><strong>Comunicar:</strong> Informar a chefia e preencher o registo de incidente.</li>
+                </ol>
+                <div class="warning-box">
+                    <p><strong>Kit de Derrames:</strong> Devo saber a localização do kit de derrames no meu serviço e no carro de transporte. O kit deve conter: EPI, material absorvente, pás e pinças, sacos de resíduos, desinfetante e sinalização.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 17: Comunicação com o Utente -->
+        <section class="slide" data-title="Comunicação">
+            <div class="slide-header">
+                <h1>Comunicação com o Utente</h1>
+                <p class="subtitle">Instruções para colheita eficaz</p>
+            </div>
+            <div class="content-box">
+                <h2>Informar e Instruir</h2>
+                <p>A qualidade da amostra começa com uma instrução clara ao utente. Uma má colheita invalida todo o processo.</p>
+                <h3>Elementos-chave da comunicação:</h3>
+                <ul>
+                    <li><strong>Linguagem simples:</strong> Adaptar a explicação à literacia do utente. Evitar jargão técnico.</li>
+                    <li><strong>Demonstração:</strong> Mostrar o frasco e explicar como abrir/fechar sem contaminar.</li>
+                    <li><strong>Reforço escrito:</strong> Entregar sempre o folheto informativo do serviço, que complementa a explicação verbal.</li>
+                    <li><strong>Confirmar compreensão:</strong> Pedir ao utente para repetir as instruções principais (“pode dizer-me como vai fazer?”).</li>
+                    <li><strong>Enfatizar a higiene:</strong> Reforçar que a lavagem prévia dos genitais é o passo mais importante para urocultura.</li>
+                </ul>
+                <div class="highlight-box">
+                    <h3>Exemplo de Abordagem</h3>
+                    <p>"Bom dia, Sr. Silva. Este frasco é para a sua análise à urina. É muito importante seguir estes passos para o resultado ser correto. Primeiro, lave bem as partes íntimas com água e sabão e seque com esta compressa. Depois, comece a urinar na sanita e, sem parar, ponha o frasco a meio do jato para o encher até aqui. Feche bem logo a seguir. Tem alguma dúvida?"</p>
+                </div>
+                <div class="success-box">
+                    <p><strong>Competência TAS:</strong> Devo validar que o utente compreendeu as instruções. A empatia e a clareza são essenciais para obter a colaboração do utente e uma amostra de qualidade.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 18: Casos Especiais - Pediátricos -->
+        <section class="slide" data-title="Casos Especiais">
+            <div class="slide-header">
+                <h1>Casos Especiais</h1>
+                <p class="subtitle">Pediatria, Algaliados e Utentes Acamados</p>
+            </div>
+            <div class="content-box">
+                <h2>Colheita em Pediatria</h2>
+                <p>Em lactentes, a colheita é realizada pelo enfermeiro com saco coletor pediátrico adesivo. O saco não deve permanecer mais de 30-60 minutos para evitar contaminação e falsos positivos.</p>
+                <h3>Utentes Algaliados</h3>
+                <p>A colheita para urocultura NUNCA deve ser feita a partir do saco coletor. A colheita asséptica é realizada pelo enfermeiro a partir do local próprio na tubuladura da algália, após desinfeção.</p>
+                <h3>Utentes Acamados/Incontinentes</h3>
+                <p>Pode ser necessário recorrer a cateterismo vesical, que é um ato de enfermagem. Devo assistir o enfermeiro, preparando o material e garantindo o correto acondicionamento posterior.</p>
+                <div class="warning-box">
+                    <p><strong>Limite de Atuação TAS:</strong> A introdução de dispositivos no utente é um ato de enfermagem. O meu papel é de apoio logístico, preparação de material e transporte subsequente.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 19: Acordo ADR -->
+        <section class="slide" data-title="Acordo ADR">
+            <div class="slide-header">
+                <h1>Acordo ADR</h1>
+                <p class="subtitle">Transporte de Mercadorias Perigosas por Estrada</p>
+            </div>
+            <div class="content-box">
+                <p>O ADR é o Acordo Europeu relativo ao Transporte Internacional de Mercadorias Perigosas por Estrada. Define regras para o transporte seguro de substâncias biológicas, incluindo amostras de urina categoria B.</p>
+                <h2>Aplicação ao Transporte de Urina</h2>
+                <p>A maioria das amostras de urina para diagnóstico é classificada como “Matéria biológica, Categoria B”, UN3373. São substâncias infeciosas que não contêm agentes patogénicos capazes de causar incapacidade permanente ou doença mortal em humanos saudáveis.</p>
+                <h3>Requisitos Fundamentais do ADR para UN3373:</h3>
+                <ul>
+                    <li><strong>Embalagem Tripla:</strong> Obrigatória (ver slide seguinte).</li>
+                    <li><strong>Marcação:</strong> A embalagem exterior deve exibir a marca UN3373 e o símbolo “Substância Biológica, Categoria B”.</li>
+                    <li><strong>Documento:</strong> Acompanha guia de transporte com identificação do remetente, destinatário e conteúdo.</li>
+                    <li><strong>Formação:</strong> O pessoal envolvido no transporte deve ter formação adequada sobre os riscos e procedimentos.</li>
+                </ul>
+                <div class="highlight-box">
+                    <p><strong>Isenção:</strong> O transporte interno, dentro do perímetro de uma instituição de saúde, pode estar isento de algumas regras do ADR, mas deve seguir os procedimentos internos inspirados nas mesmas boas práticas de segurança.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 20: Embalagem Tripla UN3373 -->
+        <section class="slide" data-title="UN3373">
+            <div class="slide-header">
+                <h1>Embalagem Tripla UN3373</h1>
+                <p class="subtitle">Sistema para Substâncias Biológicas Categoria B</p>
+            </div>
+            <div class="content-box">
+                <p>Sistema de embalagem para substâncias biológicas categoria B: recipiente primário estanque, embalagem secundária absorvente e embalagem exterior rígida com marcação UN3373.</p>
+                <h2>Constituição do Sistema Triplo</h2>
+                <div class="grid-3">
+                    <div class="success-box">
+                        <h3>1. Primária</h3>
+                        <p>O frasco da urina. Deve ser estanque, à prova de fugas, com tampa roscada. Para líquidos, deve suportar pressão diferencial de 95 kPa.</p>
+                    </div>
+                    <div class="success-box">
+                        <h3>2. Secundária</h3>
+                        <p>Saco de plástico estanque, hermético. Deve conter material absorvente suficiente para todo o volume da primária. Acondiciona um ou mais primários.</p>
+                    </div>
+                    <div class="success-box">
+                        <h3>3. Exterior</h3>
+                        <p>Contentor de transporte com acumuladores térmicos ou caixa rígida. Resistente ao choque. Possui a marcação UN3373 e dados do remetente/destinatário.</p>
+                    </div>
+                </div>
+                <div class="highlight-box">
+                    <h3>Funções de Segurança</h3>
+                    <p>Se o frasco primário verter, o absorvente na embalagem secundária contém o líquido. Se a secundária falhar, a embalagem exterior rígida impede a exposição ao exterior. Este sistema protege o transportador e o público.</p>
+                </div>
+                <div class="warning-box">
+                    <p><strong>Ação do TAS:</strong> Devo garantir que todas as amostras para transporte externo estão acondicionadas neste sistema. No transporte interno, aplicam-se princípios equivalentes: frasco bem fechado, em saco individual com absorvente, dentro de saco isotérmico para transporte de amostras.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 21: Urina 24 Horas -->
+        <section class="slide" data-title="Urina 24h">
+            <div class="slide-header">
+                <h1>Urina de 24 Horas</h1>
+                <p class="subtitle">Procedimentos específicos</p>
+            </div>
+            <div class="content-box">
+                <h2>Instruções para o Utente e TAS</h2>
+                <p>Este tipo de colheita exige instrução detalhada ao utente e acompanhamento logístico.</p>
+                <h3>Pontos Críticos:</h3>
+                <ol>
+                    <li><strong>Início e Fim:</strong> O utente deve desprezar a 1ª urina da manhã (ex: 8h) e iniciar a colheita a partir da 2ª micção. Termina 24h depois, incluindo a urina das 8h do dia seguinte.</li>
+                    <li><strong>Recipiente:</strong> Utilizar garrafão fornecido pelo serviço. Alguns exames exigem conservante químico (ex: HCl para catecolaminas), que é adicionado pelo enfermeiro.</li>
+                    <li><strong>Conservação:</strong> O garrafão deve ser mantido refrigerado (2-8°C) durante as 24h. Devo instruir o utente para o guardar no frigorífico, em local separado dos alimentos.</li>
+                    <li><strong>Volume Total:</strong> É obrigatório recolher TODA a urina das 24h. Uma micção perdida invalida o exame.</li>
+                </ol>
+                <div class="success-box">
+                    <h3>Ação do TAS na Entrega</h3>
+                    <p>Ao receber o garrafão, devo: 1) Verificar se está bem fechado. 2) Medir e registar o volume total, se solicitado. 3) Homogeneizar o conteúdo antes de retirar uma alíquota para o laboratório, se for o procedimento do serviço. 4) Acondicionar para transporte refrigerado.</p>
+                </div>
+                <div class="warning-box">
+                    <p><strong>Segurança:</strong> Garrafões com conservantes ácidos requerem EPI extra (luvas de nitrilo e óculos). O conservante é adicionado pelo enfermeiro. Nunca devo abrir um garrafão com conservante sem instrução.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 22: Controlo da Qualidade -->
+        <section class="slide" data-title="Controlo Qualidade">
+            <div class="slide-header">
+                <h1>Controlo da Qualidade Pré-Analítica</h1>
+                <p class="subtitle">Indicadores e auditorias</p>
+            </div>
+            <div class="content-box">
+                <h2>Indicadores de Qualidade</h2>
+                <p>O laboratório monitoriza a qualidade das amostras recebidas. Os erros mais frequentes na fase de transporte incluem:</p>
+                <ul>
+                    <li><strong>Taxa de rejeição por amostra não conforme:</strong> Objetivo <2%.</li>
+                    <li><strong>Tempo médio de transporte:</strong> Avalia a eficácia dos circuitos.</li>
+                    <li><strong>Não conformidades de temperatura:</strong> Registos de desvios da cadeia de frio.</li>
+                    <li><strong>Incidentes de derrame:</strong> Relacionados com acondicionamento inadequado.</li>
+                </ul>
+                <h3>Auditorias Internas</h3>
+                <p>Os serviços são auditados periodicamente para verificar o cumprimento dos procedimentos. Como TAS, posso ser questionado sobre:</p>
+                <ol>
+                    <li>Como identifico uma amostra?</li>
+                    <li>O que faço se a amostra chegar não identificada?</li>
+                    <li>Como acondiciono uma urocultura para transporte?</li>
+                    <li>Onde registo a hora de saída do serviço?</li>
+                </ol>
+                <div class="success-box">
+                    <p><strong>Boa Prática:</strong> Devo conhecer o Manual de Colheitas do meu CH ou ACES. É o documento de referência que padroniza todos estes procedimentos.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 23: Erros Frequentes -->
+        <section class="slide" data-title="Erros Frequentes">
+            <div class="slide-header">
+                <h1>Erros Frequentes no Transporte</h1>
+                <p class="subtitle">Prevenção de não conformidades</p>
+            </div>
+            <div class="content-box">
+                <h2>Top 5 Erros e Como Evitar</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Erro</th>
+                                <th>Consequência</th>
+                                <th>Ação Preventiva do TAS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Atraso no transporte >2h sem refrigeração</td>
+                                <td>Proliferação bacteriana. Falso positivo na urocultura.</td>
+                                <td>Priorizar uroculturas no circuito. Usar contentor com acumuladores térmicos.</td>
+                            </tr>
+                            <tr>
+                                <td>Frasco mal fechado</td>
+                                <td>Derrame, contaminação, risco biológico, perda de amostra.</td>
+                                <td>Verificar sempre o fecho antes de colocar no saco. Não transportar a verter.</td>
+                            </tr>
+                            <tr>
+                                <td>Troca de identificação</td>
+                                <td>Resultado errado ao utente errado. Evento grave.</td>
+                                <td>Confirmação positiva: perguntar nome e data de nascimento ao utente. Não usar nº de cama.</td>
+                            </tr>
+                            <tr>
+                                <td>Temperatura inadequada</td>
+                                <td>Degradação de elementos celulares e químicos.</td>
+                                <td>Verificar estado dos acumuladores térmicos. Não colocar amostras junto ao congelador.</td>
+                            </tr>
+                            <tr>
+                                <td>Requisição molhada/junto à amostra</td>
+                                <td>Perda de dados, contaminação da documentação.</td>
+                                <td>Colocar sempre a requisição no bolso exterior do saco de transporte.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 24: Documentação e Requisições -->
+        <section class="slide" data-title="Documentação">
+            <div class="slide-header">
+                <h1>Documentação e Requisições</h1>
+                <p class="subtitle">Rastreabilidade em papel e digital</p>
+            </div>
+            <div class="content-box">
+                <h2>Elementos da Requisição de Análises</h2>
+                <p>A requisição é um documento legal que acompanha a amostra. Devo verificar se contém:</p>
+                <ul>
+                    <li>Identificação completa do utente e nº de processo.</li>
+                    <li>Serviço requisitante e médico prescritor.</li>
+                    <li>Descrição clara das análises pedidas (ex: Urocultura + TSA).</li>
+                    <li>Data e hora da colheita.</li>
+                    <li>Informação clínica relevante (ex: antibioterapia, diagnóstico).</li>
+                    <li>Identificação de quem colheu.</li>
+                </ul>
+                <div class="highlight-box">
+                    <h3>Sistemas Informáticos</h3>
+                    <p>Muitos CH e ACES já usam sistemas de pedido eletrónico com códigos de barras. Neste caso, devo garantir que a etiqueta impressa corresponde ao utente e à requisição eletrónica. Leio o código de barras no momento da saída e da entrega, se o sistema o permitir.</p>
+                </div>
+                <div class="warning-box">
+                    <p><strong>Atenção:</strong> Nunca devo aceitar uma requisição rasurada ou com correções a caneta sem rubrica do prescritor. Em caso de dúvida, contacto o serviço requisitante.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 25: Urgências e Prioridades -->
+        <section class="slide" data-title="Urgências">
+            <div class="slide-header">
+                <h1>Amostras Urgentes</h1>
+                <p class="subtitle">Gestão de prioridades</p>
+            </div>
+            <div class="content-box">
+                <h2>Identificação e Circuito Urgente</h2>
+                <p>Algumas análises de urina são pedidas com carácter urgente, ex: pesquisa de drogas de abuso no SU, urocultura em sépsis ou despiste de pré-eclâmpsia.</p>
+                <h3>Procedimento:</h3>
+                <ol>
+                    <li><strong>Identificação:</strong> A requisição e/ou o frasco devem ter etiqueta ou marcação “URGENTE”.</li>
+                    <li><strong>Comunicação:</strong> O serviço requisitante deve contactar telefonicamente o laboratório a avisar do envio.</li>
+                    <li><strong>Transporte Imediato:</strong> Devo interromper o circuito normal e transportar a amostra de imediato para o laboratório, em mão, sem aguardar a próxima ronda.</li>
+                    <li><strong>Entrega Personalizada:</strong> Entrego diretamente ao técnico de serviço na área de urgências do laboratório e confirmo a receção.</li>
+                </ol>
+                <div class="success-box">
+                    <p><strong>Responsabilidade TAS:</strong> Devo saber quais as amostras consideradas urgentes no meu hospital e qual o circuito dedicado. A rapidez pode ser determinante para a decisão clínica.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 26: Conservantes -->
+        <section class="slide" data-title="Conservantes">
+            <div class="slide-header">
+                <h1>Conservantes de Urina</h1>
+                <p class="subtitle">Quando e como utilizar</p>
+            </div>
+            <div class="content-box">
+                <h2>Tipos de Conservantes</h2>
+                <p>A utilização de conservantes visa inibir o crescimento bacteriano ou estabilizar analitos específicos. A sua adição é um ato de enfermagem.</p>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Conservante</th>
+                                <th>Aplicação</th>
+                                <th>Precauções</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Ácido Bórico</strong></td>
+                                <td>Urocultura, quando transporte >2h. Mantém contagem bacteriana estável até 48h.</td>
+                                <td>Não usar para bioquímica. Não encher o tubo acima da marca.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ácido Clorídrico (HCl)</strong></td>
+                                <td>Urina 24h para catecolaminas, VMA, ácido úrico.</td>
+                                <td>Corrosivo. EPI obrigatório. Adicionado pelo enfermeiro no início.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Carbonato de Sódio</strong></td>
+                                <td>Urina 24h para porfirinas, uroporfirinas.</td>
+                                <td>Proteger da luz. Garrafão opaco.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Timol</strong></td>
+                                <td>Urina 24h, conservante geral.</td>
+                                <td>Irritante. Menos usado atualmente.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="warning-box">
+                    <p><strong>Segurança TAS:</strong> Devo manusear garrafões com conservante com cuidado extremo. Se detetar fuga ou odor intenso, isolo o garrafão e chamo o enfermeiro responsável ou a equipa de higiene e segurança.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 27: Transporte Pneumático -->
+        <section class="slide" data-title="Transporte Pneumático">
+            <div class="slide-header">
+                <h1>Sistema de Transporte Pneumático</h1>
+                <p class="subtitle">Correio interno hospitalar</p>
+            </div>
+            <div class="content-box">
+                <h2>Utilização Correta do "Tubo"</h2>
+                <p>Muitos CH possuem sistema de transporte pneumático para amostras. É rápido, mas nem todas as amostras podem seguir por esta via.</p>
+                <h3>Regras para Urina:</h3>
+                <ul>
+                    <li><strong>Permitido:</strong> Geralmente, frascos de urina tipo II e tubos de urocultura com ácido bórico, bem fechados e acondicionados em saco com absorvente.</li>
+                    <li><strong>Proibido:</strong> Garrafões de urina 24h, frascos com tampa não roscada, amostras com fuga. O risco de derrame e contaminação do sistema é elevado.</li>
+                    <li><strong>Acondicionamento:</strong> A amostra dentro do saco secundário é colocada numa cápsula forrada com material absorvente.</li>
+                </ul>
+                <div class="warning-box">
+                    <h3>Risco de Hemólise</h3>
+                    <p>Embora não afete a urina, é crítico saber que amostras de sangue para certas análises não podem ir no tubo devido à agitação que causa hemólise. Devo conhecer a lista de exclusões do meu hospital.</p>
+                </div>
+                <div class="success-box">
+                    <p><strong>Ação do TAS:</strong> Devo consultar sempre a norma interna sobre o uso do sistema pneumático antes de enviar qualquer amostra. Em caso de dúvida, utilizo o transporte manual.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 28: Limpeza e Desinfeção -->
+        <section class="slide" data-title="Limpeza">
+            <div class="slide-header">
+                <h1>Limpeza e Desinfeção de Contentores</h1>
+                <p class="subtitle">Manutenção de sacos e malas de transporte</p>
+            </div>
+            <div class="content-box">
+                <h2>Procedimento de Higienização</h2>
+                <p>O saco isotérmico para transporte de amostras e os contentores de transporte com acumuladores térmicos devem ser limpos e desinfetados regularmente para prevenir a contaminação cruzada.</p>
+                <h3>Rotina Diária:</h3>
+                <ol>
+                    <li><strong>Esvaziar:</strong> No final do turno, retiro todos os resíduos, absorventes e acumuladores térmicos.</li>
+                    <li><strong>Lavar:</strong> Lavo o interior e exterior com água e detergente neutro.</li>
+                    <li><strong>Desinfetar:</strong> Aplico desinfetante de superfície compatível (ex: à base de quaternários de amónio ou álcool a 70%) e deixo secar ao ar.</li>
+                    <li><strong>Acumuladores:</strong> Desinfeto os acumuladores térmicos antes de os colocar novamente no congelador.</li>
+                </ol>
+                <h3>Após Derrame:</h3>
+                <p>Realizo o procedimento de gestão de derrames (slide 16) e, em seguida, uma desinfeção terminal do contentor.</p>
+                <div class="success-box">
+                    <p><strong>Responsabilidade TAS:</strong> Devo manter um registo da limpeza dos carros de transporte. Um contentor visivelmente sujo ou com odor deve ser retirado de serviço de imediato.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 29: Ética e Confidencialidade -->
+        <section class="slide" data-title="Ética">
+            <div class="slide-header">
+                <h1>Ética e Confidencialidade</h1>
+                <p class="subtitle">Deveres profissionais</p>
+            </div>
+            <div class="content-box">
+                <h2>Sigilo Profissional</h2>
+                <p>No decurso do transporte de amostras, tenho acesso a dados pessoais e clínicos do utente. Estou obrigado ao sigilo profissional.</p>
+                <ul>
+                    <li><strong>Identidade:</strong> Não devo divulgar o nome do utente ou as análises que está a realizar a terceiros não envolvidos no seu cuidado.</li>
+                    <li><strong>Discrição:</strong> As requisições devem ser transportadas de forma a não expor a informação. O bolso exterior opaco do saco de transporte serve este propósito.</li>
+                    <li><strong>Comentários:</strong> Não devo fazer comentários sobre o aspeto da urina (cor, cheiro) ou sobre o diagnóstico suspeito junto do utente ou de outros.</li>
+                </ul>
+                <h3>Respeito pelo Utente</h3>
+                <p>O momento da entrega da amostra pode ser constrangedor para o utente. Devo agir com respeito, empatia e discrição, garantindo a sua privacidade.</p>
+                <div class="highlight-box">
+                    <p><strong>RGPD:</strong> O tratamento de dados de saúde rege-se pelo Regulamento Geral sobre a Proteção de Dados. Uma quebra de confidencialidade é uma infração grave.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 30: Caso Prático 1 - Sucesso -->
+        <section class="slide" data-title="Caso 1">
+            <div class="slide-header">
+                <h1>Caso Prático 1: Sucesso</h1>
+                <p class="subtitle">Transporte correto de urocultura</p>
+            </div>
+            <div class="content-box">
+                <h2>Cenário</h2>
+                <p>Utente idoso, 82 anos, internado na Medicina, com suspeita de infeção urinária. É pedida urocultura urgente. A colheita por jato médio é realizada pelo enfermeiro às 09:15h.</p>
+                <h3>Atuação do TAS</h3>
+                <ol>
+                    <li><strong>09:20h:</strong> Recebo a amostra do enfermeiro. Verifico a identificação do frasco: nome, nº processo, data e hora de colheita corretos. Confirmo que está bem fechado.</li>
+                    <li><strong>09:22h:</strong> Coloco o frasco num saco hermético com material absorvente. Coloco a requisição "URGENTE" no bolso exterior.</li>
+                    <li><strong>09:23h:</strong> Acondiciono no contentor de transporte com acumuladores térmicos a 4°C, que tinha preparado previamente.</li>
+                    <li><strong>09:25h:</strong> Registo a saída no sistema informático.</li>
+                    <li><strong>09:35h:</strong> Entrego em mão no laboratório de Microbiologia. O técnico confirma a receção e a temperatura. O tempo total de transporte foi 20 minutos.</li>
+                </ol>
+                <div class="success-box">
+                    <h3>Resultado</h3>
+                    <p>Amostra processada de imediato. 48h depois, resultado positivo para E. coli, permitindo iniciar antibioterapia dirigida. O transporte rápido e refrigerado garantiu a fiabilidade do resultado.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 31: Caso Prático 2 - Não Conformidade -->
+        <section class="slide" data-title="Caso 2">
+            <div class="slide-header">
+                <h1>Caso Prático 2: Não Conformidade</h1>
+                <p class="subtitle">Amostra rejeitada por erro pré-analítico</p>
+            </div>
+            <div class="content-box">
+                <h2>Cenário</h2>
+                <p>Utente da Consulta Externa entrega frasco de urina para Tipo II no balcão de colheitas às 11:00h. Refere ter colhido a urina às 07:00h e ter mantido o frasco na mala.</p>
+                <h3>Análise do TAS</h3>
+                <ol>
+                    <li><strong>Verificação:</strong> Confirmo a identificação, que está correta.</li>
+                    <li><strong>Tempo:</strong> Constado que passaram 4 horas desde a colheita até à entrega, sem refrigeração.</li>
+                    <li><strong>Decisão:</strong> Informo o enfermeiro responsável. A amostra não cumpre o requisito de <2h à temperatura ambiente.</li>
+                    <li><strong>Comunicação ao Utente:</strong> Explico com empatia ao utente que, para garantir um resultado fiável, é necessário repetir a colheita. Entregamos novo kit e reforçamos as instruções, enfatizando a entrega imediata ou refrigeração.</li>
+                </ol>
+                <div class="warning-box">
+                    <h3>Resultado</h3>
+                    <p>A amostra inicial foi rejeitada pelo laboratório conforme previsto. A segunda amostra, colhida e entregue em 1h, foi aceite e processada. A triagem do TAS evitou um resultado clinicamente não válido que poderia levar a um diagnóstico errado.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 32: Caso Prático 3 - Derrame -->
+        <section class="slide" data-title="Caso 3">
+            <div class="slide-header">
+                <h1>Caso Prático 3: Incidente</h1>
+                <p class="subtitle">Gestão de derrame no circuito</p>
+            </div>
+            <div class="content-box">
+                <h2>Cenário</h2>
+                <p>Durante o transporte interno, o saco isotérmico para transporte de amostras cai. Ao abrir, verifico que um frasco de urina de 24h verteu devido a tampa mal fechada.</p>
+                <h3>Atuação do TAS</h3>
+                <ol>
+                    <li><strong>Parar:</strong> Interrompo imediatamente o transporte e isolo o carro de transporte.</li>
+                    <li><strong>EPI:</strong> Calço luvas de nitrilo, bata, óculos e máscara do kit de derrames.</li>
+                    <li><strong>Contenção:</strong> Cubro o derrame com material absorvente. O material absorvente do saco secundário conteve a maior parte do líquido.</li>
+                    <li><strong>Recolha:</strong> Recolho o frasco partido e todo o material contaminado para saco de risco biológico (Grupo III).</li>
+                    <li><strong>Desinfeção:</strong> Limpo o contentor com desinfetante e deixo atuar.</li>
+                    <li><strong>Comunicação:</strong> Contacto o enfermeiro do serviço de origem a informar da perda da amostra, para que seja agendada nova colheita. Preencho o registo de incidente.</li>
+                </ol>
+                <div class="highlight-box">
+                    <h3>Aprendizagem</h3>
+                    <p>O incidente reforçou a importância de verificar duplamente o fecho dos garrafões de 24h antes do transporte. O acondicionamento correto em saco secundário com absorvente limitou a extensão do derrame, protegendo o profissional.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 33: Checklist TAS -->
+        <section class="slide" data-title="Checklist">
+            <div class="slide-header">
+                <h1>Checklist do TAS</h1>
+                <p class="subtitle">Verificação antes do transporte</p>
+            </div>
+            <div class="content-box">
+                <h2>Antes de Sair do Serviço</h2>
+                <div class="success-box">
+                    <ol>
+                        <li>✓ Identificação: Nome, nº processo, data/hora corretos no frasco e na requisição?</li>
+                        <li>✓ Fecho: Frasco bem fechado, sem risco de derrame?</li>
+                        <li>✓ Acondicionamento: Frasco em saco individual com absorvente? Requisição no bolso exterior?</li>
+                        <li>✓ Temperatura: Amostra necessita refrigeração? Acumuladores térmicos no contentor?</li>
+                        <li>✓ Registo: Saída registada com hora e rubrica?</li>
+                        <li>✓ EPI: Tenho luvas disponíveis durante o transporte?</li>
+                        <li>✓ Contentor: Saco isotérmico para transporte de amostras limpo e íntegro?</li>
+                        <li>✓ Urgência: Esta amostra é urgente e requer circuito especial?</li>
+                    </ol>
+                </div>
+                <div class="warning-box">
+                    <p><strong>Regra de Ouro:</strong> Na dúvida, não transportar. Esclareço sempre com o enfermeiro ou técnico responsável antes de prosseguir. A segurança do utente e a qualidade da amostra estão em primeiro lugar.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 34: Conclusão -->
+        <section class="slide" data-title="Conclusão">
+            <div class="slide-header">
+                <h1>Conclusão</h1>
+                <p class="subtitle">O TAS como elo da qualidade</p>
+            </div>
+            <div class="content-box">
+                <h2>Pontos-Chave</h2>
+                <p>O transporte de amostras de urina é uma etapa pré-analítica crítica, onde o TAS desempenha um papel fundamental na garantia da qualidade.</p>
+                <div class="grid-2">
+                    <div class="highlight-box">
+                        <h3>Identificação é Segurança</h3>
+                        <p>Um erro de identificação pode ter consequências graves para o utente. A verificação dupla é obrigatória.</p>
+                    </div>
+                    <div class="highlight-box">
+                        <h3>Tempo e Temperatura</h3>
+                        <p>São os inimigos da estabilidade da urina. Respeitar os 2h à temperatura ambiente ou usar refrigeração é crucial.</p>
+                    </div>
+                    <div class="highlight-box">
+                        <h3>Acondicionar é Proteger</h3>
+                        <p>O sistema de embalagem protege a amostra, o profissional e o ambiente. Nunca subestimar a importância do frasco bem fechado e do saco com absorvente.</p>
+                    </div>
+                    <div class="highlight-box">
+                        <h3>Comunicar é Cuidar</h3>
+                        <p>Instruir bem o utente e comunicar não conformidades à equipa são atos de cuidado que impactam diretamente o diagnóstico.</p>
+                    </div>
+                </div>
+                <div class="success-box">
+                    <h3>Mensagem Final</h3>
+                    <p>Devo assumir a responsabilidade pela parte do processo que me compete: identificação, acondicionamento, registo e transporte interno. Quando executado com rigor, o meu trabalho contribui diretamente para um diagnóstico correto e seguro para o utente.</p>
+                </div>
+                <p style="text-align: center; margin-top: 2rem; font-weight: 600; color: var(--azul-petroleo);">Obrigado pela atenção.</p>
+            </div>
+        </section>
+
+        <!-- Navegação -->
+        <div class="nav-controls left">
+            <button class="btn prev" id="prevBtn">◀ Anterior</button>
+            <button class="btn next" id="nextBtn">Seguinte ▶</button>
+        </div>
+        <div class="nav-controls right">
+            <button class="btn index" id="indexBtn">Voltar ao Índice</button>
+        </div>
+    </main>
+</div>
+
+<script>
+    let currentSlideIndex = 0;
+    const slides = document.querySelectorAll('.slide');
+    const totalSlides = slides.length;
+    
+    document.getElementById('totalSlides').textContent = totalSlides;
+
+    function showSlide(index) {
+        if (index < 0 || index >= totalSlides) return;
+        
+        slides.forEach(slide => slide.classList.remove('active'));
+        slides[index].classList.add('active');
+        currentSlideIndex = index;
+        
+        document.getElementById('currentSlide').textContent = index + 1;
+        
+        // Atualizar sidebar
+        document.querySelectorAll('.sidebar-nav a').forEach((link, i) => {
+            if (i === index) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+        
+        // Atualizar botões
+        document.getElementById('prevBtn').disabled = index === 0;
+        document.getElementById('nextBtn').disabled = index === totalSlides - 1;
+        
+        // Scroll to top
+        slides[index].scrollTop = 0;
+    }
+
+    function nextSlide() {
+        if (currentSlideIndex < totalSlides - 1) {
+            showSlide(currentSlideIndex + 1);
+        }
+    }
+
+    function prevSlide() {
+        if (currentSlideIndex > 0) {
+            showSlide(currentSlideIndex - 1);
+        }
+    }
+
+    function goToIndex() {
+        showSlide(1); // Índice é o slide 1 (index 1)
+    }
+
+    function goToSlide(index) {
+        showSlide(index);
+    }
+
+    // Event listeners
+    document.getElementById('nextBtn').addEventListener('click', nextSlide);
+    document.getElementById('prevBtn').addEventListener('click', prevSlide);
+    document.getElementById('indexBtn').addEventListener('click', goToIndex);
+
+    // Keyboard navigation
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ') {
+            e.preventDefault();
+            nextSlide();
+        } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            prevSlide();
+        } else if (e.key === 'Home') {
+            e.preventDefault();
+            showSlide(0);
+        } else if (e.key === 'End') {
+            e.preventDefault();
+            showSlide(totalSlides - 1);
+        }
+    });
+
+    // Gerar sidebar e índice
+    function generateNavigation() {
+        const sidebarNav = document.getElementById('sidebarNav');
+        const indexGrid = document.getElementById('indexGrid');
+        
+        slides.forEach((slide, index) => {
+            const title = slide.getAttribute('data-title') || `Slide ${index + 1}`;
+            
+            // Sidebar
+            const li = document.createElement('li');
+            const a = document.createElement('a');
+            a.textContent = title;
+            a.addEventListener('click', () => goToSlide(index));
+            if (index === 0) a.classList.add('active');
+            li.appendChild(a);
+            sidebarNav.appendChild(li);
+            
+            // Index cards (exceto capa e o próprio índice)
+            if (index > 1) {
+                const card = document.createElement('div');
+                card.className = 'index-card';
+                if (title.includes('Caso') || title.includes('ADR') || title.includes('UN3373')) {
+                    card.classList.add('destaque');
+                }
+                card.innerHTML = `<h3>${index + 1}. ${title}</h3><p>Clique para navegar</p>`;
+                card.addEventListener('click', () => goToSlide(index));
+                indexGrid.appendChild(card);
+            }
+        });
+    }
+
+    generateNavigation();
+    showSlide(0);
+</script>
+</body>
+</html>
